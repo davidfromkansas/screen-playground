@@ -22,8 +22,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
       # The landing page lives at www.davidfromkansas.com/screenplayground (scripts/publish-site.sh).
       # This address keeps the app's update feed and redirects everything else there.
       - name: Assemble redirect + update feed
@@ -44,8 +44,8 @@ jobs:
           <a href="https://www.davidfromkansas.com/screenplayground/">davidfromkansas.com/screenplayground</a>.</p></body></html>
           HTML
           cp out/index.html out/404.html
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: out
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
