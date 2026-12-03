@@ -8,6 +8,7 @@ Thanks for helping! Bug reports, ideas and pull requests are all welcome.
   version, Screen Playground version (**Screen Playground › About**), what you did, and what happened. A short screen
   recording helps a lot (Screen Playground can make one!).
 - **Ideas:** open a feature request and describe the problem you want solved, not only the solution.
+- **Questions, and videos you made:** use [Discussions](https://github.com/davidfromkansas/screen-playground/discussions).
 - **Security problems:** please don't open a public issue — see [SECURITY.md](SECURITY.md).
 
 ## Building from source

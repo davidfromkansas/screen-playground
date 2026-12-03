@@ -3,3 +3,6 @@ contact_links:
   - name: Report a security problem
     url: https://github.com/davidfromkansas/screen-playground/security/advisories/new
     about: Please report security problems privately.
+  - name: Questions and ideas
+    url: https://github.com/davidfromkansas/screen-playground/discussions
+    about: Ask questions, share what you made, or talk through an idea.
