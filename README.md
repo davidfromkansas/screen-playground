@@ -11,14 +11,18 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/davidfromkansas/screen-playground/releases/latest"><b>⬇︎ Download for Mac</b></a>
-  &nbsp;·&nbsp; macOS 15 or later &nbsp;·&nbsp; Apple silicon &amp; Intel &nbsp;·&nbsp; Free, no account
+  <a href="https://github.com/davidfromkansas/screen-playground/releases/latest"><img src="docs/images/button-download.png" height="64" alt="Download Screen Playground for macOS"></a>
+  &nbsp;
+  <a href="https://davidfromkansas.github.io/screen-playground/media/highlight-reel.mp4"><img src="docs/images/button-demo.png" height="64" alt="Watch the demo video"></a>
+  <br>
+  <sub>Free · macOS 15 or later · Apple silicon &amp; Intel · No account</sub>
 </p>
 
 <p align="center">
   <a href="https://davidfromkansas.github.io/screen-playground/media/highlight-reel.mp4">
-    <img src="docs/images/reel-poster.jpg" width="820" alt="Watch the tour: editing a recording in Screen Playground">
+    <img src="docs/images/reel-poster.jpg" width="820" alt="Watch the 40-second demo: editing a recording in Screen Playground">
   </a>
+  <br><sub><b><a href="https://davidfromkansas.github.io/screen-playground/media/highlight-reel.mp4">▶ Watch the 40-second demo</a></b> — pick a look, add zooms and captions, split and speed up clips, crop, export.</sub>
 </p>
 
 ---
@@ -56,11 +60,20 @@ asks before restarting.
 
 1. Press **⌥⌘↩** anywhere (or click **New recording**). Pick a display, a window or an area, then click **Record**.
 2. Do your thing. Press **⌥⌘↩** again to stop.
-3. The editor opens with zooms already added. Change the look, trim, or just keep the defaults.
+3. The editor opens with zooms already added. Pick a background, add captions, split and trim clips, or just keep the
+   defaults.
 4. Click **Export**: save a file, or copy it to the clipboard and paste it wherever you're sharing.
 
 <p align="center">
   <img src="docs/images/editor.png" width="820" alt="The editor: preview, style panel and a timeline with clips, zooms and a caption">
+</p>
+
+**Edit individual clips.** Put the playhead where you want and click the scissors (or press **C**) to split the
+recording into clips. Click any clip to speed it up or slow it down (0.5× to 8×), change its volume, or hide the cursor
+just for that part; press **Delete** to cut it.
+
+<p align="center">
+  <img src="docs/images/clips.png" width="820" alt="The timeline split into three clips, the middle one at 2× with the Clip inspector open">
 </p>
 
 **Crop by dragging.** Click **Crop** and pull the glowing frame's corners or edges, or pick 16:9, 4:3, 1:1 or 9:16.
