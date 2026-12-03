@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="docs/media/highlight-reel.mp4">
-    <img src="docs/images/reel-poster.jpg" width="820" alt="Watch the 30-second tour of Screen Playground">
+    <img src="docs/images/reel-poster.jpg" width="820" alt="Watch the 35-second tour of Screen Playground">
   </a>
 </p>
 
@@ -26,8 +26,8 @@
 ## What you get
 
 <p align="center">
-  <img src="docs/images/demo.gif" width="720" alt="A recording that zooms in on each click, pans, then zooms back out">
-  <br><sub>Straight out of Screen Playground: no manual editing.</sub>
+  <img src="docs/images/demo.gif" width="720" alt="A project-tracker demo that zooms into each click, adds captions and ends with confetti">
+  <br><sub>Rendered by Screen Playground: zooms on the clicks, a smooth cursor, captions and a wallpaper (on a mock app).</sub>
 </p>
 
 - **Automatic zoom.** The video zooms in where you click and eases back out, so viewers always see what matters.
