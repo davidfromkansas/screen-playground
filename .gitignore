@@ -7,3 +7,6 @@ xcuserdata/
 Configs/Signing.local.xcconfig
 Packages/PlaygroundKit/.swiftpm/
 dist/
+
+# Private notes (never published)
+private/
