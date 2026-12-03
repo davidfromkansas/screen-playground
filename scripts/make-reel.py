@@ -354,35 +354,45 @@ def scene_end(t, icon):
 EW, EH = 2880, 1782
 SPOT = {
     "start": (1500, 900), "ocean": (2531, 644), "candy": (2765, 644),
-    "zoomlane": (515, 1552), "captionlane": (560, 1692), "play": (1040, 1224),
+    "zoomlane": (515, 1552), "captionlane": (560, 1692), "ruler54": (1209, 1346), "scissors": (738, 1224),
+    "midclip": (1649, 1458), "pill2x": (2563, 493), "play": (1040, 1224),
     "crop": (652, 122), "done169": (2088, 1224), "export": (2736, 122), "exportfile": (1721, 1256),
 }
 PREVIEW = (306, 191, 1714, 965)          # x, y, w, h of the preview in the capture
-TIMELINE_X = (72, 2808)                  # 0:00 → 0:13
+TIMELINE_X = (72, 2808)                  # timeline start → end
 PLAYHEAD_Y = (1314, 1728)
-EDIT_LEN = 23.6
+PLAY_LENGTH = 10.9                       # the edited video's length (middle clip at 2×)
+EDIT_LEN = 29.0
 
-# (time, state, cursor target, click?) — the click switches to `state` 0.08 s later.
+# (time, state, cursor target, click?) — a click switches to `state` 0.08 s later.
 BEATS = [
     (0.0, "e1-default", "start", False),
     (2.1, "e2-ocean", "ocean", True),
     (3.5, "e3-candy", "candy", True),
     (5.5, "e4-zoom", "zoomlane", True),
-    (8.5, "e5-caption", "captionlane", True),
-    (11.0, "e6-play", "play", True),
-    (16.2, "e7-crop", "crop", True),
-    (18.4, "e5-caption", "done169", True),
-    (19.7, "e8-export", "export", True),
-    (21.1, "e8-export", "exportfile", True),
+    (8.0, "e5-caption", "captionlane", True),
+    (9.9, "k1-playhead", "ruler54", True),
+    (10.9, "k2-split1", "scissors", True),
+    (12.0, "k3-split2", "scissors", True),
+    (13.4, "k4-select", "midclip", True),
+    (14.9, "k5-fast", "pill2x", True),
+    (16.6, "e6-play", "play", True),
+    (21.6, "e7-crop", "crop", True),
+    (23.8, "k5-fast", "done169", True),
+    (25.1, "e8-export", "export", True),
+    (26.5, "e8-export", "exportfile", True),
 ]
 HEADLINES = [(0.0, "Your recording opens in the editor."), (1.6, "Pick a background."),
-             (4.9, "Add a zoom with one click."), (7.9, "Add captions."),
-             (10.5, "Watch it play back — polished."), (15.7, "Crop by dragging."), (19.2, "Export and share.")]
+             (4.9, "Add a zoom with one click."), (7.4, "Add captions."),
+             (9.3, "Split it into clips."), (13.0, "Edit any clip: speed it up, slow it down."),
+             (16.1, "Watch it play back — polished."), (21.1, "Crop by dragging."), (24.6, "Export and share.")]
 # Camera keyframes: (time, zoom, focus x, focus y) in capture pixels.
 CAMERA = [(0.0, 1.0, EW / 2, EH / 2), (1.4, 1.22, 1900, 760), (4.2, 1.22, 1900, 760), (5.0, 1.5, 1000, 1350),
-          (6.4, 1.5, 1000, 1350), (7.2, 1.25, 1150, 1000), (7.9, 1.5, 1000, 1400), (9.4, 1.5, 1000, 1400),
-          (10.2, 1.3, 1200, 900), (11.4, 1.45, 1160, 680), (15.2, 1.45, 1160, 680), (16.0, 1.0, EW / 2, EH / 2),
-          (19.2, 1.0, EW / 2, EH / 2), (20.0, 1.55, 1440, 880), (23.6, 1.62, 1440, 900)]
+          (6.2, 1.5, 1000, 1350), (6.9, 1.5, 1000, 1400), (9.2, 1.45, 1100, 1350), (12.6, 1.45, 1300, 1350),
+          (13.2, 1.18, 1900, 1050), (15.8, 1.18, 1900, 1050), (16.6, 1.3, 1200, 900), (17.0, 1.45, 1160, 680),
+          (20.8, 1.45, 1160, 680), (21.4, 1.0, EW / 2, EH / 2), (24.6, 1.0, EW / 2, EH / 2), (25.4, 1.55, 1440, 880),
+          (29.0, 1.62, 1440, 900)]
+PLAY_FROM, PLAY_TO = 16.68, 21.5
 
 
 def keyframes(t, keys):
@@ -451,13 +461,13 @@ class EditorScene:
         base = self.shots[cur].copy()
         if prev and t - at < 0.22:
             base = Image.blend(self.shots[prev], base, ease_out((t - at) / 0.22))
-        play_from, play_to = 11.08, 15.9
+        play_from, play_to = PLAY_FROM, PLAY_TO
         if cur == "e6-play" and play_from <= t <= play_to:
             i = min(int((t - play_from) * FPS), len(self.styled) - 1)
             fr = Image.open(self.styled[i]).convert("RGBA").resize((PREVIEW[2], PREVIEW[3]), Image.BICUBIC)
             base.alpha_composite(rounded(fr, 24), (PREVIEW[0], PREVIEW[1]))
             d = ImageDraw.Draw(base)
-            px = TIMELINE_X[0] + (TIMELINE_X[1] - TIMELINE_X[0]) * ((t - play_from) / 13.0)
+            px = TIMELINE_X[0] + (TIMELINE_X[1] - TIMELINE_X[0]) * ((t - play_from) / PLAY_LENGTH)
             d.line([(px, PLAYHEAD_Y[0]), (px, PLAYHEAD_Y[1])], fill=(91, 91, 246, 255), width=4)
             d.ellipse((px - 13, PLAYHEAD_Y[0] - 13, px + 13, PLAYHEAD_Y[0] + 13), fill=(91, 91, 246, 255))
         if cur == "e8-export" and t >= BEATS[-1][0] + 0.1:  # rendering → done, inside the sheet
@@ -552,15 +562,17 @@ def main():
     result = Image.open(styled[min(int(11.9 * FPS), len(styled) - 1)]).convert("RGBA").resize((600, 338), Image.LANCZOS)
 
     demo_len = min(len(raw), len(styled)) / FPS
-    preview_frames = extract(A("styled.mp4"), os.path.join(work, "styled-preview"), PREVIEW[2])
+    preview_frames = extract(A("styled-fast.mp4"), os.path.join(work, "styled-preview"), PREVIEW[2])
+    styled = extract(A("styled-fast.mp4"), os.path.join(work, "styled-fast"), 1240)
     editor_scene = EditorScene(A("shots"), preview_frames)
-    result_start = 7.6
+    result_start = 6.6
+    result = Image.open(styled[min(int(9.9 * FPS), len(styled) - 1)]).convert("RGBA").resize((600, 338), Image.LANCZOS)
     clips = [
-        render(os.path.join(work, "1"), 2.4, lambda t: scene_title(t, icon)),
+        render(os.path.join(work, "1"), 2.2, lambda t: scene_title(t, icon)),
         render(os.path.join(work, "2"), EDIT_LEN, editor_scene.render),
-        render(os.path.join(work, "3"), 5.0, lambda t: scene_result(t, styled, result_start)),
-        render(os.path.join(work, "4"), 4.4, lambda t: scene_agent(t, result)),
-        render(os.path.join(work, "5"), 3.8, lambda t: scene_end(t, icon)),
+        render(os.path.join(work, "3"), 4.2, lambda t: scene_result(t, styled, result_start)),
+        render(os.path.join(work, "4"), 4.0, lambda t: scene_agent(t, result)),
+        render(os.path.join(work, "5"), 3.6, lambda t: scene_end(t, icon)),
     ]
     inputs, chain, offset, prev = [], "", 0.0, "[0:v]"
     for path, _ in clips:

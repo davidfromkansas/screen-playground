@@ -104,6 +104,9 @@ final class EditorModel {
                 seek(t)
             }
             if UserDefaults.standard.bool(forKey: "PGSelectCaption"), let c = doc.scene.captions.first { selection = .caption(c.id) }
+            if let i = Int(UserDefaults.standard.string(forKey: "PGSelectClip") ?? ""), doc.scene.slices.indices.contains(i) {
+                selection = .slice(doc.scene.slices[i].id)
+            }
             #endif
         } catch {
             loadError = error.localizedDescription
