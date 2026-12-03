@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://davidfromkansas.github.io/screen-playground/media/highlight-reel.mp4">
-    <img src="docs/images/reel-poster.jpg" width="820" alt="Watch the 35-second tour of Screen Playground">
+    <img src="docs/images/reel-poster.jpg" width="820" alt="Watch the tour: editing a recording in Screen Playground">
   </a>
 </p>
 

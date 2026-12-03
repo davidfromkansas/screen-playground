@@ -98,6 +98,13 @@ final class EditorModel {
             renderGeneration += 1
             if UserDefaults.standard.bool(forKey: "PGOpenExport") { exportPresented = true } // debug/screenshot hook
             if UserDefaults.standard.bool(forKey: "PGOpenCrop") { beginCrop() } // debug/screenshot hook
+            #if DEBUG
+            // Screenshot hooks for README/reel visuals.
+            if let t = UserDefaults.standard.object(forKey: "PGSeek") as? Double ?? Double(UserDefaults.standard.string(forKey: "PGSeek") ?? "") {
+                seek(t)
+            }
+            if UserDefaults.standard.bool(forKey: "PGSelectCaption"), let c = doc.scene.captions.first { selection = .caption(c.id) }
+            #endif
         } catch {
             loadError = error.localizedDescription
         }
