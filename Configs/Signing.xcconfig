@@ -1,0 +1,12 @@
+// Code signing for local builds.
+//
+// The default is ad-hoc signing ("-"), so anyone can build and run Screen Playground from source.
+// macOS may then ask for Screen Recording again after each rebuild. To keep permissions between
+// builds, create Configs/Signing.local.xcconfig (git ignores it) with your own identity, e.g.
+//
+//     CODE_SIGN_IDENTITY = Apple Development: Your Name (TEAMID)
+//
+// Releases are signed separately by scripts/release.sh with a Developer ID certificate.
+CODE_SIGN_IDENTITY = -
+
+#include? "Signing.local.xcconfig"

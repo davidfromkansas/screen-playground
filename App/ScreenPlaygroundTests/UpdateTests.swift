@@ -37,8 +37,21 @@ import Testing
     }
 }
 
+/// True when the local "Screen Playground Dev" signing identity exists (see Configs/Signing.xcconfig).
+let hasDevSigningIdentity: Bool = {
+    let p = Process()
+    p.executableURL = URL(fileURLWithPath: "/usr/bin/security")
+    p.arguments = ["find-identity", "-v", "-p", "codesigning"]
+    let out = Pipe()
+    p.standardOutput = out
+    try? p.run()
+    p.waitUntilExit()
+    return String(decoding: out.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self).contains("Screen Playground Dev")
+}()
+
 /// Builds fake releases (a tiny app in a DMG) and checks the installer only accepts properly signed ones.
-@Suite(.serialized) struct UpdateInstallerTests {
+/// Needs a local signing identity named "Screen Playground Dev" to sign the fake releases; skipped otherwise.
+@Suite(.serialized, .enabled(if: hasDevSigningIdentity)) struct UpdateInstallerTests {
     /// Our local signing identity stands in for the Developer ID in tests.
     static let devRequirement = #"identifier "dev.screenplayground.app" and certificate leaf[subject.CN] = "Screen Playground Dev""#
 

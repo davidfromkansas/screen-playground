@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths-ignore: ["site/**", "docs/**", "*.md"]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tools
+        run: brew install xcodegen
+      - name: Xcode
+        run: xcodebuild -version
+      - name: Build the app (ad-hoc signed)
+        run: |
+          xcodegen generate --quiet
+          xcodebuild -project ScreenPlayground.xcodeproj -scheme ScreenPlayground -configuration Debug \
+            -derivedDataPath build/DerivedData -destination 'platform=macOS' -quiet build
+      - name: Unit tests
+        run: make test-fast

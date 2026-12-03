@@ -15,7 +15,7 @@
   &nbsp;
   <a href="https://davidfromkansas.github.io/screen-playground/media/highlight-reel.mp4"><img src="docs/images/button-demo.png" height="64" alt="Watch the demo video"></a>
   <br>
-  <sub>Free · macOS 15 or later · Apple silicon &amp; Intel · No account</sub>
+  <sub>Free and open source (MIT) · macOS 15 or later · Apple silicon &amp; Intel · No account</sub>
 </p>
 
 <p align="center">
@@ -184,7 +184,8 @@ make test       # all package tests incl. Metal render + export
 make e2e        # headless scenarios → MP4s checked with ffprobe
 ```
 
-Debug builds are signed with a local identity, so macOS may ask for Screen Recording again after a rebuild.
+Builds are ad-hoc signed by default, so macOS may ask for Screen Recording again after a rebuild; to keep the
+permission, set your own signing identity in `Configs/Signing.local.xcconfig` (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 Releases are built, notarized and published with `scripts/release.sh <version> --publish`, which also publishes the
 update feed. `scripts/make-reel.py` rebuilds the highlight reel.
 
@@ -206,3 +207,15 @@ update feed. `scripts/make-reel.py` rebuilds the highlight reel.
 | `Media` / `Export` | Decoding, audio composition, MP4/GIF/ProRes export |
 | `Capture` | Recorder: SCStream, mic/camera, event tap, crash recovery |
 
+## Contributing
+
+Bug reports, ideas and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for how to build, test and
+send changes, and [SECURITY.md](SECURITY.md) for reporting security problems privately. Everyone taking part follows
+the [code of conduct](CODE_OF_CONDUCT.md).
+
+## License
+
+Screen Playground is open source under the [MIT License](LICENSE).
+
+The MIT license covers the code. The **Screen Playground name and app icon** are not part of it: if you ship your own
+build or fork, please give it a different name and icon so people can tell it apart from the official app.

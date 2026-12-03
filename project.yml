@@ -7,12 +7,14 @@ options:
 configs:
   Debug: debug
   Release: release
+configFiles:
+  Debug: Configs/Signing.xcconfig
+  Release: Configs/Signing.xcconfig
 settings:
   base:
     SWIFT_VERSION: "6.0"
     MACOSX_DEPLOYMENT_TARGET: "15.0"
     CODE_SIGN_STYLE: Manual
-    CODE_SIGN_IDENTITY: "Screen Playground Dev"
     DEVELOPMENT_TEAM: ""
     DEAD_CODE_STRIPPING: YES
     # One binary in Debug (no separate .debug.dylib), so a self-signed build launches.
